@@ -126,7 +126,8 @@ function generateCloak(trait: string): string {
       `;
     
     case 'Ghost Cloak':
-      return baseCloak.replace(/{{FILL}}/g, '#1a1a1a').replace(/{{STROKE}}/g, '#666666').replace(/fill="/g, 'fill="').replace(/"/g, '" opacity="0.4"');
+      const ghostCloak = baseCloak.replace(/{{FILL}}/g, '#1a1a1a').replace(/{{STROKE}}/g, '#666666');
+      return `<g opacity="0.4">${ghostCloak}</g>`;
     
     case 'Bitcoin Cloak':
       return `
